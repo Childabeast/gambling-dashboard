@@ -1,0 +1,39 @@
+databases:
+  - name: gambling-dashboard-db
+    databaseName: gambling_dashboard
+    user: gambling_dashboard
+
+services:
+  - type: web
+    name: gambling-dashboard-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci && npx prisma generate && npm run build
+    preDeployCommand: npx prisma migrate deploy
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gambling-dashboard-db
+          property: connectionString
+      - key: API_KEY
+        generateValue: true
+      - key: CLIENT_URL
+        value: https://chriswitsken.com
+      - key: NODE_ENV
+        value: production
+
+  - type: web
+    name: gambling-dashboard-web
+    runtime: static
+    rootDir: client
+    buildCommand: npm ci && npm run build
+    staticPublishPath: client/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        value: https://api.chriswitsken.com

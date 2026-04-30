@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Person {
+  id           Int           @id @default(autoincrement())
+  name         String        @unique
+  nickname     String?
+  avatarEmoji  String?
+  color        String?
+  transactions Transaction[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Game {
+  id           Int           @id @default(autoincrement())
+  name         String        @unique
+  category     String?
+  iconEmoji    String?
+  transactions Transaction[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Transaction {
+  id               Int      @id @default(autoincrement())
+  personId         Int
+  gameId           Int
+  type             String
+  amount           Decimal  @db.Decimal(10, 2)
+  casinoOrLocation String?
+  rewardType       String?
+  note             String?
+  occurredAt       DateTime @default(now())
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  person Person @relation(fields: [personId], references: [id])
+  game   Game   @relation(fields: [gameId], references: [id])
+
+  @@index([personId])
+  @@index([gameId])
+  @@index([type])
+  @@index([occurredAt])
+}

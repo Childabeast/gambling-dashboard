@@ -1,0 +1,113 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  background: #05070d;
+  font-family: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: #f8fafc;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(circle at 24% 8%, rgba(242, 193, 78, 0.18), transparent 28rem),
+    radial-gradient(circle at 78% 18%, rgba(53, 208, 127, 0.12), transparent 26rem),
+    linear-gradient(145deg, #05070d 0%, #07111f 46%, #08150f 100%);
+}
+
+body::before {
+  pointer-events: none;
+  content: "";
+  position: fixed;
+  inset: 0;
+  opacity: 0.08;
+  background-image:
+    linear-gradient(60deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(120deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border border-white/10 bg-white/[0.055] shadow-lg backdrop-blur-xl;
+  }
+
+  .felt-card {
+    @apply rounded-2xl border border-casino-gold/20 bg-felt-900/75 shadow-lg backdrop-blur-xl;
+    background-image:
+      radial-gradient(circle at 10% 10%, rgba(242, 193, 78, 0.08), transparent 18rem),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.04), transparent);
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-white/10 bg-casino-navy/80 px-3 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-casino-gold/60 focus:ring-2 focus:ring-casino-gold/20;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-casino-gold px-4 py-3 text-sm font-bold text-slate-950 shadow-glow transition hover:-translate-y-0.5 hover:bg-amber-300 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-casino-gold/40 hover:bg-white/15 active:translate-y-0;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-red-400/30 bg-red-500/15 px-4 py-3 text-sm font-semibold text-red-100 transition hover:bg-red-500/25;
+  }
+
+  .chip-badge {
+    @apply inline-flex w-max max-w-none shrink-0 items-center whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-bold uppercase tracking-normal shadow-sm;
+  }
+
+  .page-shell {
+    @apply mx-auto w-full max-w-7xl px-3 pt-3 sm:px-6 sm:pt-4 lg:px-8;
+    padding-bottom: calc(7.5rem + env(safe-area-inset-bottom));
+  }
+
+  @screen lg {
+    .page-shell {
+      padding-bottom: 2.5rem;
+    }
+  }
+
+  .section-title {
+    @apply font-display text-xl font-bold tracking-tight text-white sm:text-2xl;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-rise-in {
+  animation: rise-in 420ms ease-out both;
+}
